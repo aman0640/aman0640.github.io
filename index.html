@@ -1,162 +1,1343 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A-Man Games | Android Apps</title>
-    <meta name="description" content="Official website for A-Man Games. Download Wordcraft: Daily Puzzle, Sudoku Pro, and PDF Utility Pro on the Google Play Store.">
-    <style>
-        :root {
-            --bg-color: #121212;
-            --surface-color: #1e1e1e;
-            --primary-color: #bb86fc;
-            --text-main: #ffffff;
-            --text-muted: #b3b3b3;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-Man Games — 100% Free, Private &amp; Offline-First Android Apps</title>
+  <meta name="description" content="Official portfolio of A-Man Games by Aman Kumar. Explore 100% free, zero-subscription, offline-first Android apps: Offline PDF: Editor &amp; Scanner, Wordcraft: Daily Word Puzzle, and Sudoku Pro: 1v1 Multiplayer." />
+  <meta name="theme-color" content="#060913" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#060913',
+              900: '#0C1222',
+              850: '#111A2E',
+              800: '#16213A',
+            }
+          }
         }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-        header {
-            text-align: center;
-            padding: 4rem 1rem;
-            background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
-        }
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-        header p {
-            color: #e0e0e0;
-            font-size: 1.1rem;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        .section-title {
-            text-align: center;
-            margin-bottom: 2rem;
-            font-size: 1.8rem;
-            color: var(--primary-color);
-        }
-        .app-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-        .app-card {
-            background-color: var(--surface-color);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease;
-        }
-        .app-card:hover {
-            transform: translateY(-5px);
-        }
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            background-color: #333;
-            border-radius: 16px;
-            margin: 0 auto 1rem auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-        }
-        .app-title {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-        .app-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-        .play-button {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: #000;
-            text-decoration: none;
-            padding: 10px 20px;
-            border-radius: 25px;
-            font-weight: bold;
-            transition: background-color 0.2s;
-        }
-        .play-button:hover {
-            background-color: #a370e0;
-        }
-        footer {
-            text-align: center;
-            padding: 2rem;
-            margin-top: 2rem;
-            border-top: 1px solid #333;
-            color: var(--text-muted);
-        }
-        footer a {
-            color: var(--primary-color);
-            text-decoration: none;
-            margin: 0 10px;
-        }
-    </style>
+      }
+    };
+  </script>
+
+  <style>
+    /* Glassmorphism & Ambient Studio Glow */
+    .glass-surface {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .hero-ambient {
+      background:
+        radial-gradient(circle at 14% 18%, rgba(34, 197, 94, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 16%, rgba(239, 68, 68, 0.14), transparent 42%),
+        radial-gradient(circle at 52% 84%, rgba(59, 130, 246, 0.16), transparent 46%);
+    }
+    html:not(.dark) .hero-ambient {
+      background:
+        radial-gradient(circle at 14% 18%, rgba(34, 197, 94, 0.11), transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(239, 68, 68, 0.09), transparent 42%),
+        radial-gradient(circle at 52% 84%, rgba(59, 130, 246, 0.11), transparent 48%);
+    }
+    .app-icon-frame {
+      width: 80px;
+      height: 80px;
+      border-radius: 1rem;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    html:not(.dark) .app-icon-frame {
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 transition-colors duration-300 overflow-x-hidden">
 
-    <header>
-        <h1>A-Man Games</h1>
-        <p>Engaging Puzzles & Powerful Utilities for Android</p>
-    </header>
-
-    <div class="container">
-        <h2 class="section-title">Our Portfolio</h2>
-        <div class="app-grid">
-            
-            <!-- App 1: Wordcraft -->
-            <div class="app-card">
-                <div class="app-icon">🔠</div>
-                <h3 class="app-title">Wordcraft: Daily Puzzle</h3>
-                <p class="app-desc">Challenge your vocabulary and keep your mind sharp with fresh daily word puzzles.</p>
-                <a href="https://play.google.com/store/apps/details?id=com.amangames.wordcraft" class="play-button" target="_blank">Get it on Google Play</a>
-            </div>
-
-            <!-- App 2: Sudoku Pro -->
-            <div class="app-card">
-                <div class="app-icon">🔢</div>
-                <h3 class="app-title">Sudoku Pro</h3>
-                <p class="app-desc">The classic numbers game with advanced difficulty levels, smart hints, and a clean interface.</p>
-                <a href="https://play.google.com/store/apps/details?id=com.amangames.sudokupro" class="play-button" target="_blank">Get it on Google Play</a>
-            </div>
-
-            <!-- App 3: PDF Utility Pro -->
-            <div class="app-card">
-                <div class="app-icon">📄</div>
-                <h3 class="app-title">PDF Utility Pro</h3>
-                <p class="app-desc">Merge, split, compress, and manage your PDF documents securely right from your device.</p>
-                <a href="https://play.google.com/store/apps/details?id=com.amangames.pdfutilitypro" class="play-button" target="_blank">Get it on Google Play</a>
-            </div>
-
+  <!-- Sticky Glass Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-obsidian-950/80 glass-surface">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 via-blue-500 to-amber-500 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full rounded-[10px] bg-obsidian-950 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L4 20h3.6l1.7-3.8h5.4L16.4 20H20L12 3zm0 5.6l1.8 4.4h-3.6L12 8.6z" fill="currentColor"/>
+            </svg>
+          </div>
         </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight leading-none text-slate-900 dark:text-white">A-Man Games</span>
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide">Free &bull; Offline-First Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#apps" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Apps</a>
+        <a href="#videos" class="hover:text-red-600 dark:hover:text-red-400 transition-colors">Videos</a>
+        <a href="#philosophy" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Why Offline-First</a>
+        <a href="#privacy" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors">Privacy &amp; Support</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- YouTube Channel CTA -->
+        <a href="https://www.youtube.com/@a_man_games" target="_blank" rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-600/20 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span>YouTube</span>
+        </a>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="themeToggle" type="button" aria-label="Toggle Dark or Light Mode"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu"
+          class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <footer>
-        <p>&copy; 2026 A-Man Games. All rights reserved.</p>
-        <div style="margin-top: 10px;">
-            <!-- Crucial for AdMob/Play Store compliance -->
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <a href="mailto:your_email@example.com">Contact Support</a>
-        </div>
-    </footer>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900 px-4 py-4 space-y-2.5">
+      <a href="#apps" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-emerald-500">Apps</a>
+      <a href="#videos" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-red-500">Videos</a>
+      <a href="#philosophy" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-500">Why Offline-First</a>
+      <a href="#privacy" class="mobile-nav-link block py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-amber-500">Privacy &amp; Support</a>
+      <a href="https://www.youtube.com/@a_man_games" target="_blank" rel="noopener noreferrer"
+        class="inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-red-600 text-white">
+        <span>Subscribe @a_man_games</span>
+      </a>
+    </div>
+  </header>
 
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative hero-ambient pt-16 pb-16 sm:pt-24 sm:pb-24 border-b border-slate-200/80 dark:border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Positioning Pill -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>100% Free Android Apps &bull; Zero Subscriptions &bull; Offline-First</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.08]">
+          Fast, Private &amp; Free Apps <span class="bg-gradient-to-r from-emerald-400 via-blue-400 to-amber-400 bg-clip-text text-transparent">Built to Work Anywhere.</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+          A-Man Games builds desktop-grade offline PDF tools and addictive word &amp; logic games for Android—with <strong>zero subscriptions</strong>, <strong>zero paywalls</strong>, zero account lock-in, and zero cloud uploads.
+        </p>
+
+        <!-- Hero CTA Buttons -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#apps"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-gradient-to-r from-emerald-500 to-blue-600 text-white shadow-lg shadow-emerald-500/20 hover:brightness-110 transition-all">
+            <span>Explore Apps</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#videos"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold border border-slate-300 dark:border-white/15 bg-white/75 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 text-slate-800 dark:text-slate-100 transition-all">
+            <svg class="w-4 h-4 text-red-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span>Watch Demos</span>
+          </a>
+          <a href="https://www.youtube.com/@a_man_games" target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-red-600/10 hover:bg-red-600/20 text-red-600 dark:text-red-400 border border-red-500/25 transition-all">
+            <span>Subscribe @a_man_games</span>
+          </a>
+        </div>
+
+        <!-- Trust Metrics Strip -->
+        <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 max-w-4xl mx-auto">
+          <div class="rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-obsidian-900/75 glass-surface">
+            <div class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">3</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Free Apps</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Zero Subscriptions</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-obsidian-900/75 glass-surface">
+            <div class="font-display text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400">100%</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Offline-First</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">No Cloud Uploads</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-obsidian-900/75 glass-surface">
+            <div class="font-display text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400">12+ / 40</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Languages</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Wordcraft &amp; Offline PDF</div>
+          </div>
+          <div class="rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-obsidian-900/75 glass-surface">
+            <div class="font-display text-2xl sm:text-3xl font-extrabold text-red-600 dark:text-red-400">0</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">Data Collected</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Privacy by Design</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized App Showcase Section -->
+    <section id="apps" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header + Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Google Play Portfolio</span>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Categorized Free Android Suite</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-xl text-sm sm:text-base">
+              Every app is 100% free to use with no subscriptions or paywalls. Tap <strong>Full Details</strong> for the complete feature breakdown or <strong>Watch Demo</strong> to preview it live.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Tabs -->
+          <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-200/80 dark:bg-obsidian-900 border border-slate-300/70 dark:border-white/10 self-start lg:self-auto gap-1" role="tablist" aria-label="Filter apps by category">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-white/15 text-slate-900 dark:text-white shadow-sm">
+              All Apps (3)
+            </button>
+            <button type="button" data-filter="productivity" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Productivity &amp; Utilities (1)
+            </button>
+            <button type="button" data-filter="games" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+              Word &amp; Puzzle Games (2)
+            </button>
+          </div>
+        </div>
+
+        <!-- CATEGORY 1: PRODUCTIVITY & UTILITIES -->
+        <div id="cat-productivity" class="category-group mb-14" data-group="productivity">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200 dark:border-white/10">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-red-500"></span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Productivity &amp; Utilities</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">1 App</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Desktop-grade on-device document tools with zero cloud uploads.</p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6">
+            <!-- APP CARD: OFFLINE PDF -->
+            <article class="group relative rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/75 glass-surface p-6 sm:p-8 shadow-sm hover:shadow-xl hover:shadow-red-500/10 transition-all duration-300">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                <!-- Left Column: Identity & CTAs -->
+                <div class="lg:col-span-5 flex flex-col">
+                  <div class="flex items-start gap-4">
+                    <div class="app-icon-frame bg-[#C92A2A]">
+                      <img src="icons/offline-pdf.png" alt="Offline PDF: Editor &amp; Scanner Icon" class="w-full h-full object-cover" onerror="renderFallbackIcon(this, 'offlinepdf')" />
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <span class="inline-flex self-start px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/25">
+                        Productivity &amp; Utilities
+                      </span>
+                      <span class="inline-flex self-start px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                        100% FREE &bull; NO SUBSCRIPTION
+                      </span>
+                    </div>
+                  </div>
+
+                  <h4 class="mt-4 font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                    Offline PDF: Editor &amp; Scanner
+                  </h4>
+                  <p class="mt-1.5 text-sm font-semibold text-red-600 dark:text-red-400">
+                    Your Complete Private Offline PDF Workspace — Zero Cloud Uploads
+                  </p>
+                  <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Stop juggling five different apps or uploading private documents to unknown cloud servers. Edit text in-place, permanently redact confidential data, HD scan, OCR, merge, split, sign, convert, and lock PDFs 100% on-device.
+                  </p>
+
+                  <!-- Quick Specs -->
+                  <div class="mt-5 grid grid-cols-2 gap-2">
+                    <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">100% Offline</div>
+                    <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">40 UI Languages</div>
+                    <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">128-Bit Lock</div>
+                    <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">Zero Cloud Uploads</div>
+                  </div>
+                </div>
+
+                <!-- Right Column: 5 Detailed Highlights & Actions -->
+                <div class="lg:col-span-7 flex flex-col justify-between h-full">
+                  <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 text-red-500 font-extrabold">✓</span>
+                      <span><strong>Direct Text Editing &amp; Permanent Redaction:</strong> Edit/delete digital or scanned text in-place (fonts, Bold, Italic, Underline, Hex colors); permanently destroy sensitive text, OCR layers, links &amp; pixels; Find &amp; Replace + vector stamps.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 text-red-500 font-extrabold">✓</span>
+                      <span><strong>Pro PDF Reader &amp; Listen Mode:</strong> Full-screen reading, Day/Sepia/Night themes, mini-page sidebar, TOC, bookmarks, sticky notes, instant search highlights, clickable links &amp; Read Aloud with regional accents.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 text-red-500 font-extrabold">✓</span>
+                      <span><strong>Organize Large PDFs Losslessly:</strong> Merge multiple PDFs, split by visual cut points / every N pages / custom ranges, drag-and-drop page reordering, rotate, duplicate, insert blank A4 pages &amp; batch-extract.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 text-red-500 font-extrabold">✓</span>
+                      <span><strong>HD Scanner, Offline OCR &amp; All-in-One Converter:</strong> 6 studio filters, offline OCR (Latin, Devanagari, Chinese, Japanese, Korean), and conversions for Word, Excel, PPT, Images, Animated GIFs, HTML, Text &amp; Compare PDFs.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 text-red-500 font-extrabold">✓</span>
+                      <span><strong>Sign, Fill Forms, Compress &amp; Protect:</strong> E-signatures, interactive form filler, target-size compression (100 KB / 200 KB), watermarks, page numbers, 128-bit password lock &amp; biometric app lock.</span>
+                    </li>
+                  </ul>
+
+                  <!-- Card Action Bar -->
+                  <div class="mt-6 pt-5 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-2.5">
+                    <a href="https://play.google.com/store/apps/details?id=com.amangames.pdfutilitypro" target="_blank" rel="noopener noreferrer"
+                      class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold bg-red-600 hover:bg-red-500 text-white shadow-md shadow-red-600/20 transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                      </svg>
+                      <span>Get on Google Play</span>
+                    </a>
+                    <button type="button" data-app-modal="offlinepdf"
+                      class="open-modal-btn px-4 py-3 rounded-xl text-sm font-bold border border-slate-300 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-100 transition-colors">
+                      Full Details
+                    </button>
+                    <button type="button" data-watch-video="q78KsIW1Nqg"
+                      class="watch-demo-btn inline-flex items-center gap-1.5 px-4 py-3 rounded-xl text-sm font-bold bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/20 transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      <span>Watch Demo</span>
+                    </button>
+                    <a href="https://docs.google.com/document/d/e/2PACX-1vSalUsUGeB4lh7ELzj54i_moayH0aprNfw7dTZbF7ZvcTfEUiRtj0LyPdDhY-GR8aBdjcxKIHQh3IuU/pub" target="_blank" rel="noopener noreferrer"
+                      class="ml-auto text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-red-500 dark:hover:text-red-400 underline underline-offset-4">
+                      Privacy Policy ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- CATEGORY 2: WORD & PUZZLE GAMES -->
+        <div id="cat-games" class="category-group" data-group="games">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200 dark:border-white/10">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Word &amp; Puzzle Games</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">2 Apps</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Unlimited offline solo play, live 1v1 multiplayer, and earnable 24-Hour Ad-Free Passes.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+
+            <!-- APP CARD: WORDCRAFT -->
+            <article class="group relative flex flex-col rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/75 glass-surface p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-emerald-500/10 transition-all duration-300">
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="app-icon-frame bg-[#0F1B33]">
+                  <img src="icons/wordcraft.png" alt="Wordcraft: Daily Word Puzzle Icon" class="w-full h-full object-cover" onerror="renderFallbackIcon(this, 'wordcraft')" />
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                    Word &amp; Puzzle Games
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                    100% FREE &bull; NO SUBSCRIPTION
+                  </span>
+                </div>
+              </div>
+
+              <h4 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">
+                Wordcraft: Daily Word Puzzle
+              </h4>
+              <p class="mt-1 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                3–20 Letter Unlimited Puzzles &bull; 12+ Languages &bull; Live 1v1 Duels
+              </p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Crack hidden words from quick 3-letter sprints to massive 20-letter master words—no 24-hour wait between rounds. Play 100% offline solo, learn instant word meanings, or duel friends &amp; global players live.
+              </p>
+
+              <!-- Quick Specs -->
+              <div class="mt-5 grid grid-cols-2 gap-2">
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">3–20 Letters</div>
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">12+ Languages</div>
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">Live 1v1 &amp; Private Rooms</div>
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">Offline Word Meanings</div>
+              </div>
+
+              <!-- 5 Detailed Highlights -->
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-emerald-500 font-extrabold">✓</span>
+                  <span><strong>12+ Playable Languages &amp; Native Keyboards:</strong> EN, ES (+Ñ), FR (AZERTY), DE (QWERTZ), PT, IT, NL, ID, TR, RU, Arabic &amp; Persian with full RTL boards.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-emerald-500 font-extrabold">✓</span>
+                  <span><strong>3 to 20-Letter Unlimited Offline Solo:</strong> Easy (8), Standard (6), or Hard (5) attempts with auto-save &amp; manual save slots.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-emerald-500 font-extrabold">✓</span>
+                  <span><strong>Instant Offline Word Meanings:</strong> Definitions &amp; parts of speech revealed on every Victory/Game Over screen.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-emerald-500 font-extrabold">✓</span>
+                  <span><strong>Global 1v1 Arena &amp; Private Rooms:</strong> 5-letter English duels or friend rooms for Speed Race &amp; Word Challenge with auto-synced host keyboards.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-emerald-500 font-extrabold">✓</span>
+                  <span><strong>Earnable 24-Hour Ad-Free Pass:</strong> Unlock ad-free play using 500 free coins earned from games, plus 6 themes, High-Contrast mode &amp; 26 UI languages.</span>
+                </li>
+              </ul>
+
+              <!-- Action Bar -->
+              <div class="mt-6 pt-5 border-t border-slate-200 dark:border-white/10 space-y-2.5">
+                <a href="https://play.google.com/store/apps/details?id=com.amangames.wordcraft" target="_blank" rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                  </svg>
+                  <span>Get on Google Play</span>
+                </a>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-app-modal="wordcraft"
+                    class="open-modal-btn flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-100 transition-colors">
+                    Full Details
+                  </button>
+                  <button type="button" data-watch-video="sgkw4iAKXz8"
+                    class="watch-demo-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Watch Demo</span>
+                  </button>
+                </div>
+                <div class="text-center pt-1">
+                  <a href="https://docs.google.com/document/d/e/2PACX-1vSYoQJhTT-nSplNpXbt2VkuDXmu4sWBad2e5HdapM_bktxE5-9rVt0HlOwZBthd_mFVSwuamatS3dOi/pub" target="_blank" rel="noopener noreferrer"
+                    class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-emerald-500 underline underline-offset-4">
+                    Privacy Policy &amp; Terms ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- APP CARD: SUDOKU PRO -->
+            <article class="group relative flex flex-col rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/75 glass-surface p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="app-icon-frame bg-white">
+                  <img src="icons/sudoku-pro.png" alt="Sudoku Pro: 1v1 Multiplayer Icon" class="w-full h-full object-cover" onerror="renderFallbackIcon(this, 'sudokupro')" />
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  <span class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/25">
+                    Word &amp; Puzzle Games
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                    100% FREE &bull; NO SUBSCRIPTION
+                  </span>
+                </div>
+              </div>
+
+              <h4 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white">
+                Sudoku Pro: 1v1 Multiplayer
+              </h4>
+              <p class="mt-1 text-xs sm:text-sm font-semibold text-blue-600 dark:text-blue-400">
+                4×4 to 16×16 Grids &bull; Ranked 1v1 Arena &bull; Team Co-op
+              </p>
+              <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                From 2-minute 4×4 warm-ups to giant 16×16 hexadecimal marathons, Sudoku Pro delivers crisp offline logic puzzles alongside real-time 1v1 duels and cooperative friend rooms—completely free with zero subscriptions.
+              </p>
+
+              <!-- Quick Specs -->
+              <div class="mt-5 grid grid-cols-2 gap-2">
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">4×4 to 16×16 Grids</div>
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">5 Difficulties</div>
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">Live 1v1 &amp; Team Co-op</div>
+                <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">Earnable 24h Ad-Free</div>
+              </div>
+
+              <!-- 5 Detailed Highlights -->
+              <ul class="mt-5 space-y-2.5 text-sm text-slate-700 dark:text-slate-300 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-blue-500 font-extrabold">✓</span>
+                  <span><strong>6 Grid Sizes &amp; 5 Difficulties:</strong> 4×4, 6×6, 8×8, 9×9, 12×12 &amp; 16×16 (1–9, A–G) from Easy to Evil—every puzzle guaranteed a unique solution.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-blue-500 font-extrabold">✓</span>
+                  <span><strong>Ranked Global 1v1 Arena:</strong> Race rivals live on the exact same Sudoku seed (+10 pts/cell) and climb Monthly &amp; Global Leaderboards.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-blue-500 font-extrabold">✓</span>
+                  <span><strong>Private Team Co-op Rooms:</strong> Share a 6-digit code to team up (Team A vs Team B) on a shared live Sudoku board in real time.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-blue-500 font-extrabold">✓</span>
+                  <span><strong>Daily Challenge &amp; Comfort Controls:</strong> +50 coin Daily Sudoku, Pencil Notes, remaining digit counter, smart highlights, unlimited Undo &amp; auto-save.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-0.5 text-blue-500 font-extrabold">✓</span>
+                  <span><strong>7 Themes &amp; Earnable 24h Ad-Free Pass:</strong> 7 light/dark themes, High-Contrast mode, 15+ languages &amp; 24h Ad-Free Pass for just 200 earned coins.</span>
+                </li>
+              </ul>
+
+              <!-- Action Bar -->
+              <div class="mt-6 pt-5 border-t border-slate-200 dark:border-white/10 space-y-2.5">
+                <a href="https://play.google.com/store/apps/details?id=com.amangames.sudokupro" target="_blank" rel="noopener noreferrer"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/20 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                  </svg>
+                  <span>Get on Google Play</span>
+                </a>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-app-modal="sudokupro"
+                    class="open-modal-btn flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-100 transition-colors">
+                    Full Details
+                  </button>
+                  <button type="button" data-watch-video="t0YB25Zv9t8"
+                    class="watch-demo-btn flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-500/20 transition-colors">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Watch Demo</span>
+                  </button>
+                </div>
+                <div class="text-center pt-1">
+                  <a data-policy="sudoku" href="https://play.google.com/store/apps/details?id=com.amangames.sudokupro" target="_blank" rel="noopener noreferrer"
+                    class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-500 underline underline-offset-4">
+                    Privacy Policy ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official YouTube Video Showcase Section -->
+    <section id="videos" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-white/5 bg-slate-100/80 dark:bg-obsidian-900/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header + Subscribe CTA -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-red-600 dark:text-red-400">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span>Official YouTube Showcase</span>
+            </div>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Watch Our Apps in Action</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-xl text-sm sm:text-base">
+              Preview full feature trailers and quick YouTube Shorts right here—tap any video card to play instantly without leaving the page.
+            </p>
+          </div>
+
+          <a href="https://www.youtube.com/@a_man_games" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-600/25 transition-all self-start lg:self-auto">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>Subscribe on YouTube (@a_man_games)</span>
+          </a>
+        </div>
+
+        <!-- Video Filter Tabs -->
+        <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-200/80 dark:bg-obsidian-950 border border-slate-300/70 dark:border-white/10 mb-8 gap-1" role="tablist" aria-label="Filter YouTube videos">
+          <button type="button" data-video-filter="all" class="video-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-white/15 text-slate-900 dark:text-white shadow-sm">
+            All Videos (5)
+          </button>
+          <button type="button" data-video-filter="trailer" class="video-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            Full Trailers (3)
+          </button>
+          <button type="button" data-video-filter="short" class="video-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+            YouTube Shorts (2)
+          </button>
+        </div>
+
+        <!-- Videos Grid -->
+        <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically from VIDEOS array in JS for clean Lite YouTube click-to-play -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Offline-First & Zero Subscriptions Section -->
+    <section id="philosophy" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Built Different</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Why Offline-First &amp; Zero Subscriptions?</h2>
+          <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+            Software should respect your wallet, your privacy, and your battery—working reliably anywhere without demanding a monthly fee.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Card 1 -->
+          <div class="rounded-3xl p-6 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/75 glass-surface">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">100% Free Forever</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              No subscriptions, no recurring monthly charges, and no locked core tools. Download and use every feature immediately.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-3xl p-6 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/75 glass-surface">
+            <div class="w-11 h-11 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Offline-First Engineering</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Works on flights, commutes, and low-signal zones—with on-device PDF processing, offline OCR, and unlimited solo puzzles.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-3xl p-6 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/75 glass-surface">
+            <div class="w-11 h-11 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Zero Data Collection</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Your PDF files, redactions, scans, and local game profiles stay strictly on your phone. Zero cloud uploads, zero tracking.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="rounded-3xl p-6 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/75 glass-surface">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v10M9 10h4.5a1.5 1.5 0 0 1 0 3H10.5a1.5 1.5 0 0 0 0 3H15"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Earnable Ad-Free Focus</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Play Wordcraft or Sudoku Pro to earn free coins and unlock a <strong>24-Hour Ad-Free Pass</strong> (500 coins in Wordcraft, 200 in Sudoku Pro).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy Policies, Legal & Support Hub -->
+    <section id="privacy" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-white/5 bg-slate-100/80 dark:bg-obsidian-900/50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">Transparency &amp; Support</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Privacy Policies, Legal &amp; Developer Support</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-400 max-w-2xl text-sm sm:text-base">
+            Direct access to each app's official Privacy Policy, AdMob verification file, and developer contact email.
+          </p>
+        </div>
+
+        <!-- 3 App Privacy Policy Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <a href="https://docs.google.com/document/d/e/2PACX-1vSalUsUGeB4lh7ELzj54i_moayH0aprNfw7dTZbF7ZvcTfEUiRtj0LyPdDhY-GR8aBdjcxKIHQh3IuU/pub" target="_blank" rel="noopener noreferrer"
+            class="group rounded-2xl p-5 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/85 glass-surface hover:border-red-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/10 text-red-600 dark:text-red-400 mb-3">Offline PDF</span>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Offline PDF: Editor &amp; Scanner — Privacy Policy</h3>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                100% local on-device document processing with zero cloud uploads.
+              </p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-red-600 dark:text-red-400 group-hover:underline">
+              Read Privacy Policy ↗
+            </span>
+          </a>
+
+          <a href="https://docs.google.com/document/d/e/2PACX-1vSYoQJhTT-nSplNpXbt2VkuDXmu4sWBad2e5HdapM_bktxE5-9rVt0HlOwZBthd_mFVSwuamatS3dOi/pub" target="_blank" rel="noopener noreferrer"
+            class="group rounded-2xl p-5 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/85 glass-surface hover:border-emerald-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 mb-3">Wordcraft</span>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Wordcraft: Daily Word Puzzle — Privacy &amp; Terms</h3>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Local profiles &amp; stats; optional Firebase sync only for voluntary multiplayer &amp; leaderboards.
+              </p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:underline">
+              Read Privacy &amp; Terms ↗
+            </span>
+          </a>
+
+          <a data-policy="sudoku" href="https://play.google.com/store/apps/details?id=com.amangames.sudokupro" target="_blank" rel="noopener noreferrer"
+            class="group rounded-2xl p-5 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/85 glass-surface hover:border-blue-500/50 transition-all flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/10 text-blue-700 dark:text-blue-300 mb-3">Sudoku Pro</span>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Sudoku Pro: 1v1 Multiplayer — Privacy Policy</h3>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Offline-first Sudoku puzzles with transparent Google Play Data Safety disclosures.
+              </p>
+            </div>
+            <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:underline">
+              View Privacy &amp; Data Safety ↗
+            </span>
+          </a>
+        </div>
+
+        <!-- Support Email + AdMob Verification Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 rounded-2xl p-6 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/85 glass-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Direct Developer Support</h3>
+              <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Bug report, translation feedback, or feature request? Email Aman Kumar directly.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a href="mailto:a.man.universalgames@gmail.com"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white dark:bg-white dark:text-obsidian-950 hover:opacity-90 transition-opacity">
+                <span>a.man.universalgames@gmail.com</span>
+              </a>
+              <button id="copyEmailBtn" type="button"
+                class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-200 transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-6 border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/85 glass-surface flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Authorized Sellers (AdMob)</h3>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                Official seller verification file hosted at the root of this developer domain.
+              </p>
+            </div>
+            <a href="/app-ads.txt" class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline">
+              <span>aman0640.github.io/app-ads.txt</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-white/10 py-9 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 <strong class="text-slate-800 dark:text-slate-200">A-Man Games</strong> &bull; Crafted by Aman Kumar</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium">
+        <a href="https://play.google.com/store/apps/details?id=com.amangames.pdfutilitypro" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">Offline PDF</a>
+        <a href="https://play.google.com/store/apps/details?id=com.amangames.wordcraft" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">Wordcraft</a>
+        <a href="https://play.google.com/store/apps/details?id=com.amangames.sudokupro" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition-colors">Sudoku Pro</a>
+        <a href="https://www.youtube.com/@a_man_games" target="_blank" rel="noopener noreferrer" class="hover:text-red-500 transition-colors">YouTube @a_man_games</a>
+        <a href="#privacy" class="hover:text-slate-900 dark:hover:text-white transition-colors">Privacy Policies</a>
+        <a href="/app-ads.txt" class="hover:text-slate-900 dark:hover:text-white transition-colors">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Details Feature Modal -->
+  <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-white/15 bg-white dark:bg-obsidian-900 p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <button id="closeModalBtn" type="button" aria-label="Close modal"
+        class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/20 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 pr-8">
+        <div id="modalIconWrap" class="app-icon-frame"></div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalBadge" class="inline-block px-3 py-0.5 rounded-full text-xs font-bold"></span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">100% FREE &bull; NO SUBSCRIPTION</span>
+          </div>
+          <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight"></h3>
+          <p id="modalTagline" class="mt-1 text-sm font-semibold"></p>
+        </div>
+      </div>
+
+      <!-- Modal Quick Specs -->
+      <div id="modalSpecs" class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+      <!-- Modal Intro -->
+      <p id="modalDesc" class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+      <!-- Organized Feature Sections -->
+      <h4 class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Complete Feature Breakdown</h4>
+      <div id="modalSections" class="mt-3 grid grid-cols-1 gap-3"></div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-7 pt-5 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <a id="modalPlayLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white transition-all shadow-md">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.493-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+          </svg>
+          <span>Get on Google Play</span>
+        </a>
+        <a id="modalPolicyLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center justify-center px-4 py-3.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-white/15 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-slate-200 transition-colors">
+          Privacy Policy ↗
+        </a>
+        <button id="modalDoneBtn" type="button"
+          class="px-5 py-3.5 rounded-xl text-sm font-bold bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-900 dark:text-white transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-obsidian-950 text-sm font-bold shadow-xl">
+    <span id="toastMessage">Copied!</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EASY-EDIT CONFIGURATION (Swap Sudoku Pro's published Google Doc URL here)
+    // =========================================================================
+    const CONFIG = {
+      SUPPORT_EMAIL: 'a.man.universalgames@gmail.com',
+      OFFLINE_PDF_PRIVACY_URL: 'https://docs.google.com/document/d/e/2PACX-1vSalUsUGeB4lh7ELzj54i_moayH0aprNfw7dTZbF7ZvcTfEUiRtj0LyPdDhY-GR8aBdjcxKIHQh3IuU/pub',
+      WORDCRAFT_PRIVACY_URL: 'https://docs.google.com/document/d/e/2PACX-1vSYoQJhTT-nSplNpXbt2VkuDXmu4sWBad2e5HdapM_bktxE5-9rVt0HlOwZBthd_mFVSwuamatS3dOi/pub',
+      SUDOKU_PRIVACY_URL: 'https://play.google.com/store/apps/details?id=com.amangames.sudokupro'
+    };
+
+    // Apply Sudoku Privacy Policy link dynamically to all [data-policy="sudoku"] anchors
+    document.querySelectorAll('[data-policy="sudoku"]').forEach((a) => {
+      a.href = CONFIG.SUDOKU_PRIVACY_URL;
+    });
+
+    // =========================================================================
+    // 2. FAITHFUL ORIGINAL-ICON INLINE SVG FALLBACKS
+    // =========================================================================
+    const FALLBACK_ICON_SVGS = {
+      // Offline PDF: Solid crimson #C92A2A, white folded sheet with gray corner, dark red #B71C1C banner with bold white PDF
+      offlinepdf: `
+        <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" aria-label="Offline PDF Icon">
+          <rect width="100" height="100" fill="#C92A2A"/>
+          <path d="M23 17 H62 L77 32 V83 H23 Z" fill="#FFFFFF"/>
+          <path d="M62 17 V32 H77 Z" fill="#D9D9D9"/>
+          <rect x="29" y="59" width="42" height="17" fill="#B71C1C"/>
+          <text x="50" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.6">PDF</text>
+        </svg>
+      `,
+      // Wordcraft: Deep navy #0F1B33, glowing golden open book with sparkles, 2x2 glossy 3D tiles: Green W, Gold C, Blue P, Green S
+      wordcraft: `
+        <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" aria-label="Wordcraft Icon">
+          <defs>
+            <radialGradient id="bookGlow" cx="50%" cy="20%" r="30%">
+              <stop offset="0%" stop-color="#FDE047" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#0F1B33" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="100" height="100" fill="#0F1B33"/>
+          <rect width="100" height="100" fill="url(#bookGlow)"/>
+          <!-- Glowing Open Book -->
+          <path d="M50 24 C45 20, 38 19, 34 21 L36 12 C41 11, 46 13, 50 17 C54 13, 59 11, 64 12 L66 21 C62 19, 55 20, 50 24 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+          <path d="M50 17 V24" stroke="#B45309" stroke-width="1.2"/>
+          <circle cx="29" cy="18" r="1.5" fill="#FDE047"/>
+          <circle cx="71" cy="17" r="1.7" fill="#FDE047"/>
+          <circle cx="50" cy="9" r="1.2" fill="#FEF08A"/>
+          <!-- Top-Left: Green W -->
+          <rect x="17" y="30" width="30" height="30" rx="7" fill="#166534"/>
+          <rect x="17" y="28" width="30" height="30" rx="7" fill="#22C55E" stroke="#86EFAC" stroke-width="1.2"/>
+          <text x="32" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">W</text>
+          <!-- Top-Right: Gold C -->
+          <rect x="53" y="30" width="30" height="30" rx="7" fill="#B45309"/>
+          <rect x="53" y="28" width="30" height="30" rx="7" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.2"/>
+          <text x="68" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">C</text>
+          <!-- Bottom-Left: Blue P -->
+          <rect x="17" y="65" width="30" height="30" rx="7" fill="#1D4ED8"/>
+          <rect x="17" y="63" width="30" height="30" rx="7" fill="#3B82F6" stroke="#93C5FD" stroke-width="1.2"/>
+          <text x="32" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">P</text>
+          <!-- Bottom-Right: Green S -->
+          <rect x="53" y="65" width="30" height="30" rx="7" fill="#166534"/>
+          <rect x="53" y="63" width="30" height="30" rx="7" fill="#22C55E" stroke="#86EFAC" stroke-width="1.2"/>
+          <text x="68" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18">S</text>
+        </svg>
+      `,
+      // Sudoku Pro: White rounded tile, 9x9 grid, black/blue digits (3,8,4,9,5,7,1) + blue notes (2,6 / 3,9), yellow pencil with pink eraser
+      sudokupro: `
+        <svg viewBox="0 0 100 100" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" aria-label="Sudoku Pro Icon">
+          <rect width="100" height="100" fill="#F8FAFC"/>
+          <rect x="10" y="10" width="80" height="80" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="2.2"/>
+          <!-- Sub-grid light lines -->
+          <path d="M23.3 10 V90 M36.6 10 V90 M63.3 10 V90 M76.6 10 V90 M10 23.3 H90 M10 36.6 H90 M10 63.3 H90 M10 76.6 H90" stroke="#CBD5E1" stroke-width="0.9"/>
+          <!-- Bold 3x3 lines -->
+          <path d="M36.6 10 V90 M63.3 10 V90 M10 36.6 H90 M10 63.3 H90" stroke="#334155" stroke-width="2"/>
+          <!-- Digits -->
+          <text x="23" y="29" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">3</text>
+          <text x="70" y="29" text-anchor="middle" fill="#0284C7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">8</text>
+          <text x="16.5" y="54" text-anchor="middle" fill="#0284C7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">4</text>
+          <text x="50" y="54" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12.5">9</text>
+          <text x="76" y="54" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">5</text>
+          <text x="23" y="79" text-anchor="middle" fill="#0284C7" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11.5">7</text>
+          <text x="76" y="79" text-anchor="middle" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="12">1</text>
+          <!-- Tiny Blue Pencil Notes -->
+          <text x="31" y="43" text-anchor="middle" fill="#0284C7" font-family="Inter, sans-serif" font-weight="600" font-size="5.5">2, 6</text>
+          <text x="57" y="86" text-anchor="middle" fill="#0284C7" font-family="Inter, sans-serif" font-weight="600" font-size="5.5">3, 9</text>
+          <!-- Diagonal Yellow Wooden Pencil with Pink Eraser -->
+          <g transform="translate(72, 34) rotate(36)">
+            <rect x="-5" y="-26" width="10" height="7" rx="2.5" fill="#F472B6"/>
+            <rect x="-5" y="-20" width="10" height="4.5" fill="#CBD5E1"/>
+            <rect x="-5" y="-15.5" width="10" height="32" fill="#FBBF24"/>
+            <rect x="-1.5" y="-15.5" width="3" height="32" fill="#F59E0B"/>
+            <polygon points="-5,16.5 5,16.5 0,27" fill="#FDE68A"/>
+            <polygon points="-1.8,23 1.8,23 0,27" fill="#1E293B"/>
+          </g>
+        </svg>
+      `
+    };
+
+    function renderFallbackIcon(imgEl, key) {
+      const parent = imgEl.parentElement;
+      if (!parent || !FALLBACK_ICON_SVGS[key]) return;
+      parent.innerHTML = FALLBACK_ICON_SVGS[key];
+    }
+
+    // =========================================================================
+    // 3. PERSISTENT DARK / LIGHT THEME TOGGLE
+    // =========================================================================
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('aman_games_theme') === 'light') {
+      htmlEl.classList.remove('dark');
+    } else {
+      htmlEl.classList.add('dark');
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('aman_games_theme', isDark ? 'dark' : 'light');
+    });
+
+    // =========================================================================
+    // 4. MOBILE MENU
+    // =========================================================================
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((l) => {
+      l.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // =========================================================================
+    // 5. CATEGORIZED APP FILTERING
+    // =========================================================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const categoryGroups = document.querySelectorAll('.category-group');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-white', 'dark:bg-white/15', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          b.classList.add('text-slate-600', 'dark:text-slate-400');
+        });
+        btn.classList.add('bg-white', 'dark:bg-white/15', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+        categoryGroups.forEach((group) => {
+          const g = group.getAttribute('data-group');
+          group.classList.toggle('hidden', filter !== 'all' && g !== filter);
+        });
+      });
+    });
+
+    // =========================================================================
+    // 6. FULL DETAILS MODAL DATA & LOGIC
+    // =========================================================================
+    const APP_DATA = {
+      offlinepdf: {
+        iconSrc: 'icons/offline-pdf.png',
+        iconKey: 'offlinepdf',
+        badge: 'Productivity & Utilities',
+        badgeClass: 'bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/25',
+        accentText: 'text-red-600 dark:text-red-400',
+        btnClass: 'bg-red-600 hover:bg-red-500',
+        title: 'Offline PDF: Editor & Scanner',
+        tagline: 'Desktop-grade private PDF workspace—100% free, zero subscriptions, zero cloud uploads.',
+        desc: 'Offline PDF: Editor & Scanner puts a complete, fast PDF suite directly in your pocket—engineered to run 100% offline on your Android device so confidential documents never leave your phone.',
+        playUrl: 'https://play.google.com/store/apps/details?id=com.amangames.pdfutilitypro',
+        policyUrl: CONFIG.OFFLINE_PDF_PRIVACY_URL,
+        specs: ['100% Offline', '40 UI Languages', '128-Bit Lock', 'Zero Cloud Uploads'],
+        sections: [
+          {
+            title: 'Direct Text Editing & Permanent Redaction',
+            body: 'Tap any line in digital or scanned PDFs to edit or delete text in-place (fonts, Bold, Italic, Underline, size, Hex colors). True permanent redaction destroys underlying text, OCR layers, links & image pixels—plus Find & Replace across all pages, vector stamps (APPROVED, CONFIDENTIAL, PAID, DRAFT), highlights & shapes.'
+          },
+          {
+            title: 'Pro PDF Reader & Listen Mode',
+            body: 'True full-screen reading, Day/Sepia/Night themes, pinch-to-zoom, slidable sidebar (mini-pages, Table of Contents, bookmarks, sticky notes), instant on-page search highlights, long-press text copy/highlight/underline, clickable links, Read Aloud with regional accents, freehand brush/shapes & direct printing.'
+          },
+          {
+            title: 'Organize Large PDFs Losslessly',
+            body: 'Merge multiple PDFs in any order, split by visual cut points / every N pages / custom ranges, drag-and-drop page reordering, rotate, duplicate, delete, insert blank A4 pages, or batch-extract selected pages.'
+          },
+          {
+            title: 'HD Scanner, Offline OCR & All-in-One Converter',
+            body: 'Auto edge detection & perspective straighten with 6 studio filters (Original, Magic Color, B&W Scan, Grayscale, Lighten, Invert); offline OCR (Latin, Hindi/Devanagari, Chinese, Japanese, Korean + language packs); convert between PDF, Images (JPG, PNG, WEBP, HEIC), Animated GIFs, Word (.docx/.doc/.rtf/.odt), Excel (.xlsx/.csv), PowerPoint, HTML, Text & Visual Compare PDFs.'
+          },
+          {
+            title: 'Sign, Fill Forms, Compress & Protect',
+            body: 'Handwritten & typed e-signatures, interactive PDF form filler, smart compression presets & exact target sizes (100 KB / 200 KB for portals), custom watermarks, styled page numbers, 128-bit password lock/unlock & biometric fingerprint/face app lock.'
+          }
+        ]
+      },
+      wordcraft: {
+        iconSrc: 'icons/wordcraft.png',
+        iconKey: 'wordcraft',
+        badge: 'Word & Puzzle Games',
+        badgeClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25',
+        accentText: 'text-emerald-600 dark:text-emerald-400',
+        btnClass: 'bg-emerald-600 hover:bg-emerald-500',
+        title: 'Wordcraft: Daily Word Puzzle',
+        tagline: 'Unlimited 3–20 letter offline word puzzles, 12+ playable languages, instant meanings & live 1v1 duels.',
+        desc: 'Play unlimited word puzzles offline without waiting 24 hours between rounds, expand your vocabulary with instant offline word definitions, or challenge friends and worldwide players in real-time multiplayer rooms—100% free with zero subscriptions.',
+        playUrl: 'https://play.google.com/store/apps/details?id=com.amangames.wordcraft',
+        policyUrl: CONFIG.WORDCRAFT_PRIVACY_URL,
+        specs: ['3–20 Letters', '12+ Languages', 'Live 1v1 & Private Rooms', 'Offline Word Meanings'],
+        sections: [
+          {
+            title: '12+ Playable Puzzle Languages & Native Keyboards',
+            body: 'Play in English, Español (QWERTY + Ñ), Français (AZERTY), Deutsch (QWERTZ), Português, Italiano, Nederlands, Bahasa Indonesia, Türkçe, Русский, Arabic & Persian (with full RTL board & keyboard support).'
+          },
+          {
+            title: '3 to 20-Letter Unlimited Offline Solo',
+            body: 'Never wait 24 hours—choose any length from 3-letter warm-ups to 20-letter master words across Easy (8 tries), Standard (6 tries), and Hard (5 tries), with auto-save & manual save slots.'
+          },
+          {
+            title: 'Instant Offline Word Meanings',
+            body: 'Learn definitions and parts of speech right on every Victory/Game Over screen to grow your vocabulary as you play, plus shareable solve grids.'
+          },
+          {
+            title: 'Live Global 1v1 Arena & Private Friend Rooms',
+            body: 'Race worldwide rivals in real-time 5-letter English duels, or create a 5-letter private room for Speed Race or Word Challenge—host\'s language & keyboard sync automatically for guests.'
+          },
+          {
+            title: 'Daily Puzzle, Smart Hints & Earnable 24h Ad-Free Pass',
+            body: 'Global synced Puzzle of the Day with Monthly & All-Time Leaderboards, 3 smart hints (Reveal Letter, Eliminate 3 Keys, Word Clue), 6 animated themes, High-Contrast colorblind mode, 26 UI languages, multiple local profiles with country flags, and a 24-Hour Ad-Free Pass unlockable with 500 free coins earned by playing.'
+          }
+        ]
+      },
+      sudokupro: {
+        iconSrc: 'icons/sudoku-pro.png',
+        iconKey: 'sudokupro',
+        badge: 'Word & Puzzle Games',
+        badgeClass: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/25',
+        accentText: 'text-blue-600 dark:text-blue-400',
+        btnClass: 'bg-blue-600 hover:bg-blue-500',
+        title: 'Sudoku Pro: 1v1 Multiplayer',
+        tagline: '4×4 to 16×16 offline Sudoku grids, ranked global 1v1 Arena, private Team Co-op & earnable 24h Ad-Free Pass.',
+        desc: 'Clean, responsive Sudoku engineered for both quick 4×4 sprints and giant 16×16 hexadecimal marathons. Play 100% offline solo or compete live in 1v1 and Team Co-op rooms—completely free with zero subscriptions.',
+        playUrl: 'https://play.google.com/store/apps/details?id=com.amangames.sudokupro',
+        policyUrl: CONFIG.SUDOKU_PRIVACY_URL,
+        specs: ['4×4 to 16×16 Grids', '5 Difficulties', 'Live 1v1 & Team Co-op', 'Earnable 24h Ad-Free'],
+        sections: [
+          {
+            title: '6 Grid Sizes & 5 Difficulties (100% Offline)',
+            body: 'Play 4×4 Kids/Speed, 6×6 Swift Logic, 8×8 Turbo Grid, 9×9 Classic Pro, plus giant 12×12 Master and 16×16 Epic boards (1–9, A–G) across Easy, Medium, Hard, Expert, and Evil—every puzzle guaranteed to have a single unique solution.'
+          },
+          {
+            title: 'Ranked Global 1v1 Arena',
+            body: 'Race another player live on the exact same Sudoku seed (+10 points per correct cell, highest score wins) and climb resetting Monthly & Global All-Time Leaderboards.'
+          },
+          {
+            title: 'Private Team Co-op Rooms',
+            body: 'Create a room with a 6-digit code and team up (Team A vs Team B) on a shared live Sudoku board in real time.'
+          },
+          {
+            title: 'Daily Challenge & Comfort Controls',
+            body: 'Globally synced Daily Sudoku Challenge (+50 coins), one-tap Pencil Notes, active row/column/box/digit highlights, remaining digit counter, unlimited Undo, quick Erase, step-by-step Hints, mistake tracking, and auto-save on every move.'
+          },
+          {
+            title: '7 Themes, 15+ Languages & Earnable 24h Ad-Free Pass',
+            body: 'Switch across 7 light/dark themes plus High-Contrast colorblind mode, optional sound/haptics, and unlock a 24-Hour Ad-Free Pass in the shop for just 200 free coins earned by playing.'
+          }
+        ]
+      }
+    };
+
+    const modal = document.getElementById('appModal');
+    const modalIconWrap = document.getElementById('modalIconWrap');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalTagline = document.getElementById('modalTagline');
+    const modalSpecs = document.getElementById('modalSpecs');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalSections = document.getElementById('modalSections');
+    const modalPlayLink = document.getElementById('modalPlayLink');
+    const modalPolicyLink = document.getElementById('modalPolicyLink');
+
+    function openAppModal(key) {
+      const app = APP_DATA[key];
+      if (!app) return;
+
+      modalIconWrap.innerHTML = `<img src="${app.iconSrc}" alt="${app.title} Icon" class="w-full h-full object-cover" onerror="renderFallbackIcon(this, '${app.iconKey}')" />`;
+      modalBadge.className = 'inline-block px-3 py-0.5 rounded-full text-xs font-bold ' + app.badgeClass;
+      modalBadge.textContent = app.badge;
+      modalTitle.textContent = app.title;
+      modalTagline.className = 'mt-1 text-sm font-semibold ' + app.accentText;
+      modalTagline.textContent = app.tagline;
+      modalDesc.textContent = app.desc;
+
+      modalSpecs.innerHTML = '';
+      app.specs.forEach((s) => {
+        const div = document.createElement('div');
+        div.className = 'px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-200 text-center';
+        div.textContent = s;
+        modalSpecs.appendChild(div);
+      });
+
+      modalSections.innerHTML = '';
+      app.sections.forEach((sec) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-4 bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10';
+        card.innerHTML = `
+          <h5 class="font-display font-bold text-sm text-slate-900 dark:text-white flex items-start gap-2">
+            <span class="${app.accentText}">✓</span>
+            <span>${sec.title}</span>
+          </h5>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${sec.body}</p>
+        `;
+        modalSections.appendChild(card);
+      });
+
+      modalPlayLink.href = app.playUrl;
+      modalPlayLink.className = 'flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-bold text-white transition-all shadow-md ' + app.btnClass;
+      modalPolicyLink.href = app.policyUrl;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAppModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openAppModal(btn.getAttribute('data-app-modal')));
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', closeAppModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeAppModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeAppModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeAppModal();
+    });
+
+    // =========================================================================
+    // 7. LITE YOUTUBE VIDEO SHOWCASE (Click-to-Play Iframe Swap)
+    // =========================================================================
+    const VIDEOS = [
+      {
+        id: 'sgkw4iAKXz8',
+        type: 'trailer',
+        formatBadge: 'FULL TRAILER',
+        appTag: 'Wordcraft',
+        tagClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+        title: 'Wordcraft: Daily Word Puzzle — 12+ Languages, Word Meanings & Live 1v1 Arena',
+        url: 'https://youtu.be/sgkw4iAKXz8?si=WfVpBAYnIQdUkGVi'
+      },
+      {
+        id: 'q78KsIW1Nqg',
+        type: 'trailer',
+        formatBadge: 'FULL TRAILER',
+        appTag: 'Offline PDF',
+        tagClass: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30',
+        title: 'Offline PDF: Editor & Scanner — 100% Free Offline PDF Suite (No Cloud Uploads!)',
+        url: 'https://youtu.be/q78KsIW1Nqg?si=0U5HSWIugQXR3PVf'
+      },
+      {
+        id: 't0YB25Zv9t8',
+        type: 'trailer',
+        formatBadge: 'FULL TRAILER',
+        appTag: 'Sudoku Pro',
+        tagClass: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30',
+        title: 'Sudoku Pro: 1v1 Multiplayer — 4×4 to 16×16 Grids, Team Co-op & Ad-Free Pass',
+        url: 'https://youtu.be/t0YB25Zv9t8?si=Q8rEeu8kv1vTcLwz'
+      },
+      {
+        id: 'lw9zsxxmvVY',
+        type: 'short',
+        formatBadge: 'YOUTUBE SHORT',
+        appTag: 'Wordcraft',
+        tagClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+        title: 'Wordcraft Quick Gameplay Look',
+        url: 'https://youtube.com/shorts/lw9zsxxmvVY?si=HJQK67Yn3rYstBC5'
+      },
+      {
+        id: '60vNGT49-IQ',
+        type: 'short',
+        formatBadge: 'YOUTUBE SHORT',
+        appTag: 'Offline PDF',
+        tagClass: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30',
+        title: 'Offline PDF Quick Feature Demo',
+        url: 'https://youtube.com/shorts/60vNGT49-IQ?si=HM3HCRaeU7KSDcpk'
+      }
+    ];
+
+    const videosGrid = document.getElementById('videosGrid');
+
+    function activateVideoPlayer(container, videoId, title) {
+      container.innerHTML = `
+        <iframe
+          class="w-full h-full"
+          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
+          title="${title.replace(/"/g, '&quot;')}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+
+    function renderVideos() {
+      videosGrid.innerHTML = '';
+      VIDEOS.forEach((v) => {
+        const card = document.createElement('article');
+        card.className = 'video-card flex flex-col rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 bg-white dark:bg-obsidian-900/85 glass-surface shadow-sm hover:shadow-xl transition-all';
+        card.setAttribute('data-video-type', v.type);
+        card.setAttribute('data-video-id', v.id);
+
+        card.innerHTML = `
+          <div class="video-stage relative aspect-video bg-obsidian-950 overflow-hidden cursor-pointer group">
+            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              onerror="this.src='https://placehold.co/640x360/0C1222/E2E8F0?text=Watch+Demo'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-extrabold tracking-wider uppercase ${v.type === 'short' ? 'bg-red-600 text-white' : 'bg-black/75 text-white border border-white/15'}">
+              ${v.formatBadge}
+            </span>
+            <button type="button" aria-label="Play ${v.title}"
+              class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-red-600 group-hover:bg-red-500 text-white flex items-center justify-center shadow-2xl shadow-red-600/50 group-hover:scale-110 transition-all">
+              <svg class="w-6 h-6 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${v.tagClass} mb-2.5">
+                ${v.formatBadge === 'YOUTUBE SHORT' ? 'YouTube Short' : 'Full Trailer'} &bull; ${v.appTag}
+              </span>
+              <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white leading-snug">
+                ${v.title}
+              </h3>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-200/80 dark:border-white/10">
+              <button type="button" class="play-inline-btn text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+                ▶ Play Here
+              </button>
+              <a href="${v.url}" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-red-500 dark:hover:text-red-400 transition-colors">
+                Open on YouTube ↗
+              </a>
+            </div>
+          </div>
+        `;
+
+        const stage = card.querySelector('.video-stage');
+        const playBtn = card.querySelector('.play-inline-btn');
+        const triggerPlay = () => activateVideoPlayer(stage, v.id, v.title);
+        stage.addEventListener('click', triggerPlay);
+        playBtn.addEventListener('click', triggerPlay);
+
+        videosGrid.appendChild(card);
+      });
+    }
+
+    renderVideos();
+
+    // Video Filter Tabs
+    const videoFilterBtns = document.querySelectorAll('.video-filter-btn');
+    videoFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-video-filter');
+        videoFilterBtns.forEach((b) => {
+          b.classList.remove('bg-white', 'dark:bg-white/15', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+          b.classList.add('text-slate-600', 'dark:text-slate-400');
+        });
+        btn.classList.add('bg-white', 'dark:bg-white/15', 'text-slate-900', 'dark:text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+
+        document.querySelectorAll('.video-card').forEach((card) => {
+          const type = card.getAttribute('data-video-type');
+          card.classList.toggle('hidden', filter !== 'all' && type !== filter);
+        });
+      });
+    });
+
+    // "Watch Demo" buttons on App Cards -> smoothly scroll to video & auto-play
+    document.querySelectorAll('.watch-demo-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-watch-video');
+        // Ensure "All Videos" tab is visible
+        const allTab = document.querySelector('.video-filter-btn[data-video-filter="all"]');
+        if (allTab) allTab.click();
+
+        const targetCard = document.querySelector(`.video-card[data-video-id="${targetId}"]`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const stage = targetCard.querySelector('.video-stage');
+          const videoObj = VIDEOS.find((v) => v.id === targetId);
+          if (stage && videoObj) {
+            activateVideoPlayer(stage, videoObj.id, videoObj.title);
+          }
+        }
+      });
+    });
+
+    // =========================================================================
+    // 8. COPY SUPPORT EMAIL WITH TOAST
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = CONFIG.SUPPORT_EMAIL;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied: ' + CONFIG.SUPPORT_EMAIL);
+      } catch (_) {
+        showToast('Email: ' + CONFIG.SUPPORT_EMAIL);
+      }
+      document.body.removeChild(temp);
+    });
+  </script>
 </body>
 </html>
