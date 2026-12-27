@@ -1,0 +1,54 @@
+# A-Man Games
+
+> Independent Android studio by Aman Kumar building 100% free, privacy-first, offline-first productivity tools and word & logic puzzle games with zero subscriptions, zero cloud uploads, and zero personal data collection.
+
+- Website: https://aman0640.github.io/
+- Google Play Developer: https://play.google.com/store/apps/developer?id=A-man+Games
+- YouTube Channel: https://www.youtube.com/@a_man_games
+- Support Email: a.man.universalgames@gmail.com
+
+## Apps
+
+### 1. Offline PDF: Editor & Scanner
+- Package ID: `com.amangames.pdfutilitypro`
+- Google Play: https://play.google.com/store/apps/details?id=com.amangames.pdfutilitypro
+- Privacy Policy: https://docs.google.com/document/d/e/2PACX-1vSrEKrfdWlRgLkJOrYzIQvqajuHvW_ynUO_fRLzICcIvxsmvK5bp05UymnLU8HD7swlSk79kogKQVNo/pub
+- Official Trailer: https://youtu.be/q78KsIW1Nqg
+- Summary: Free, 100% offline PDF editor, HD AI document scanner, 40-language offline OCR engine, lossless PDF organizer, portal-ready compressor (including 100 KB / 200 KB limits), and offline converter for Android with zero cloud uploads and zero subscriptions.
+- Key Features:
+  - Direct in-place text editing on digital and scanned PDFs (fonts, Bold, Italic, Underline, size, Hex colors) and Find & Replace across all pages.
+  - True permanent redaction destroying underlying text, hidden OCR layers, links, and image pixels.
+  - Vector stamps (APPROVED, CONFIDENTIAL, PAID, DRAFT), annotations, highlights, shapes, sticky notes, and Read Aloud voice accents.
+  - Lossless Merge, Split (visual cut points, every N pages, custom ranges), drag-and-drop reorder, rotate, duplicate, blank A4 insertion, and batch extraction; reliably saves restricted documents (bank statements, invoices, government forms).
+  - HD AI Scanner with automatic edge detection, straightening, 6 studio filters, and offline OCR (Latin, Hindi/Devanagari, Chinese, Japanese, Korean, plus on-demand packs).
+  - Offline conversion between PDF, Word (.docx/.doc/.rtf/.odt), Excel (.xlsx/.csv), PowerPoint, HTML, Text, JPG/PNG/WEBP/HEIC, and Animated GIFs, plus visual Compare PDFs.
+  - Handwritten e-signatures, watermarks, styled page numbers, 128-bit PDF password lock/unlock, and biometric fingerprint/face app lock.
+  - Google Play Data Safety: No data collected, no data shared with third parties.
+
+### 2. Wordcraft: Daily Word Puzzle
+- Package ID: `com.amangames.wordcraft`
+- Google Play: https://play.google.com/store/apps/details?id=com.amangames.wordcraft
+- Privacy Policy: https://docs.google.com/document/d/e/2PACX-1vQSx42DVJ6Tw3XJha99cyBDQ8DT-8YFqFXCQcgGN6kDv9AJ60KNvcip2VC8Eh-xM7YKbicwBLgWiHj8/pub
+- Official Trailer: https://youtu.be/sgkw4iAKXz8
+- Rating: 5.0 stars on Google Play
+- Summary: Offline-first unlimited 3 to 20-letter word puzzle game for Android across 12 playable languages with instant offline word meanings, plus live online 1v1 duels and private friend rooms.
+- Key Features:
+  - Unlimited 3 to 20-letter offline solo puzzles across Easy (8 attempts), Standard (6 attempts), and Hard (5 attempts) with auto-save and manual save slots.
+  - 12 playable languages: English, Spanish, French, German, Portuguese, Italian, Dutch, Indonesian, Turkish, Russian, Arabic, and Persian, with native keyboards and Right-to-Left (RTL) boards for Arabic & Persian.
+  - Instant offline word definitions and parts of speech on the results screen.
+  - Online multiplayer: Global 1v1 Random Matchmaking (6-try real-time duels) and Private Friend Rooms (5-letter code) with Speed Race (all 12 languages with auto host language/keyboard sync) and custom Word Challenge.
+  - Official Daily 5-letter Word Puzzle, Monthly & Global All-Time leaderboards, 6 animated themes, High-Contrast mode, 26 UI languages, multiple local profiles, and an earnable 24-Hour Ad-Free Pass (500 free coins).
+
+### 3. Sudoku Pro: 1v1 Multiplayer
+- Package ID: `com.amangames.sudokupro`
+- Google Play: https://play.google.com/store/apps/details?id=com.amangames.sudokupro
+- Privacy Policy: https://docs.google.com/document/d/e/2PACX-1vSalUsUGeB4lh7ELzj54i_moayH0aprNfw7dTZbF7ZvcTfEUiRtj0LyPdDhY-GR8aBdjcxKIHQh3IuU/pub
+- Official Trailer: https://youtu.be/t0YB25Zv9t8
+- Rating: 5.0 stars on Google Play
+- Summary: Offline-first Android Sudoku app featuring 6 grid sizes from 4x4 to giant 16x16 and 5 difficulties, paired with live Global 1v1 Arena and Private Team Co-op rooms.
+- Key Features:
+  - 6 offline grid sizes (4x4, 6x6, 8x8, 9x9, 12x12, and 16x16 using 1–9 and A–G) with single valid solutions across Easy, Medium, Hard, Expert, and Evil difficulties.
+  - Online multiplayer: Global 1v1 Arena (+10 points per correct cell) and Private Team Co-op Rooms (6-digit code on a shared live board, first team to finish wins).
+  - Globally synced Daily Sudoku Challenge (+50 coins), Monthly & Global All-Time leaderboards.
+  - One-tap Pencil Notes, row/column/box/digit highlights, Remaining Digit Counter, Unlimited Undo, Erase, step-by-step Hints, mistake tracking, auto-save on every move.
+  - 7 light & dark themes, High-Contrast colorblind-friendly mode, 15+ languages, and an earnable 24-Hour Ad-Free Pass (200 free coins).
